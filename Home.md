@@ -1,5 +1,7 @@
 # J-lunker
 
+[English Version](README.md)
+
 ## 用J-lunker来做啥
 
 J-lunker可以在线运行任意前端代码，并且可以在代码被编辑之后，立即重新运行。它可以让你很方便的将代码及其结果和行为分享给他人。
@@ -95,20 +97,19 @@ function gotoProject() {
 
 ## 如何部署
 
-如果你只需要运行你的代码，在开始部署之前，请查看[这个段落]()
+如果你只需要运行你的代码，你是无需部署J-lunker服务器的，请先阅读[这个小节](https://github.com/rdkmaster/j-lunker#%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8)，然后再决定是否继续按照这个小节的说明部署你自己的J-lunker服务器。
 
-You do not need to deploy j-lunker if you just simply want to evaluate your codes, check [this section](https://github.com/rdkmaster/j-lunker#how-to-use) before you start to deploy your own j-lunker server.
+这个小节说明了如何部署一台独立的J-lunker服务器，由此，你就可以使用你自己部署的J-lunker服务器来运行你的代码了，被运行的代码不需要发送到公网上，因此被运行的代码的安全性就可以得到保障
 
-This section tells you how to deploy a j-lunker server in your own server, by doing this, you can evaluate the codes within your own server, the codes will not be sent to public and they are safe.
+详细步骤如下：
 
-Follow these steps:
+1. 克隆或者[下载](https://codeload.github.com/rdkmaster/j-lunker/zip/master)这个仓库的代码，并且解压缩到一个任意目录，最好不要解压到有空格或者中文的目录中。
+2. J-lunker的服务端需要jre1.8以上，如果你的运行环境上没有，则请安装或者设置JAVA_HOME指向jre1.8。如果你的环境无法安装或者设置环境变量，你也可以将jre1.8拷贝到`proc/bin/jre`目录下。
+3. 如果你想将J-lunker部署在Windows上，或者只想试一试，那么双击`start.bat`就可以启动J-lunker的服务端和web服务器了。接下来你可以按照[这个小节](https://github.com/rdkmaster/j-lunker#%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8)的方法来测试你自己的J-lunker服务器了。别忘了将例子中的`http://rdk.zte.com.cn`改为`http://localhost:8080`。
 
-1. Clone or [download](https://codeload.github.com/rdkmaster/j-lunker/zip/master) this repo and unzip to any dir.
-2. J-lunker's server need jre 1.8 or later, please install jre 1.8 or add a JAVA_HOME environment variable. You can also copy the jre to `proc/bin/jre` in case of you can not install jre 1.8 - maybe you need another version of jre.
-3. Just simply run `start.bat`, j-lunker's server and web server should start running if you are going to deploy j-lunker in Windows or just for a test. You can try your j-lunker by following [this section](https://github.com/rdkmaster/j-lunker#how-to-use). Remember to replace the target server from `http://rdk.zte.com.cn` to `http://localhost:8080`.
+如果你想将J-lunker部署在其他操作系统上，则还要继续：
 
-There are some more steps to do if you are going to deploy j-lunker in Linux or any other OS.
-1. Config your web server, I will show you how to do this by using nginx as the web server. You need to add a reverse proxy config by adding the following lines to nginx.conf under the server section:
+1. 配置你的web服务器，这里用nginx作为例子。首先你需要在nginx.conf中的server节点下添加一个反向代理配置：
 
 ```
 location /rdk/service {
@@ -116,11 +117,12 @@ location /rdk/service {
 }
 ```
 
-This config tell nginx to proxy every `/rdk/service` request to j-lunker's server. Don't forget to restart or reload nginx.
+这个配置项告诉nginx将所有包含`/rdk/service`关键字的URL转发给J-lunker的服务器，别忘了需要重启一下nginx。
 
-Check [this file](https://github.com/rdkmaster/j-lunker/blob/master/nginx-1.11.9/conf/nginx.conf) if you need to shoot some trouble with your web server.
+你可以对比这个[文件](https://github.com/rdkmaster/j-lunker/blob/master/nginx-1.11.9/conf/nginx.conf)，它也许可以帮助你解决这方面的配置问题。
 
-2. Make the `www` dir as the root of your web server, or add the following lines to your nginx.conf in case of your web server has other root:
+2. 将`www`目录设置为你的web服务器的根目录，如果你的web服务器已经有一个根了，则可以将下面这几行插入到nginx.conf中的server节点下
+
 ```
 location /j-lunker {
     root   /dir/to/j-lunker/www/;
@@ -128,13 +130,13 @@ location /j-lunker {
 }
 ```
 
-Check [this file](https://github.com/rdkmaster/j-lunker/blob/master/nginx-1.11.9/conf/nginx.conf) if you need to shoot some trouble with your web server.
+你可以对比这个[文件](https://github.com/rdkmaster/j-lunker/blob/master/nginx-1.11.9/conf/nginx.conf)，它也许可以帮助你解决这方面的配置问题。
 
-3. Change the listening port of the web server to any one you like, the default value is `8080`.
-4. Goto `proc/bin` dir, and run `sh run.sh` command, j-lunker's server should start running now. Notice once more, the server needs jre 1.8+.
-5. Everything is done, you can try your own j-lunker by following [this section](https://github.com/rdkmaster/j-lunker#how-to-use). Remember to replace the target server from `http://rdk.zte.com.cn` to `http://localhost:8080`.
-6. Feel free to leave me an issue if you have any problem while deploying j-lunker.
+3. 将web服务器的监听端口改为任何你喜欢的，默认是`8080`。
+4. 到`proc/bin`目录下，执行`sh run.sh`命令，它将启动J-lunker的服务端，再次提醒，J-lunker的服务端需要jre1.8以上。
+5. 至此大功告成，接下来你可以按照[这个小节](https://github.com/rdkmaster/j-lunker#%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8)的方法来测试你自己的J-lunker服务器了。别忘了将例子中的`http://rdk.zte.com.cn`改为`http://localhost:8080`。
+6. 如果你碰到了任何困难，环境给我提issue。
 
-## Contributing
+## 共创共建
 
-Any PR is welcomed, please feel free to push me PRs.
+我非常欢迎你给我推送PR。
